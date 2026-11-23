@@ -13,6 +13,6 @@ The in-app updater only installs over the Windows installer, so a Scoop copy sho
 
 ## How it updates
 
-`.github/workflows/update.yml` runs every four hours and when a Metrolist release dispatches `metrolist-release`. It runs Scoop's `checkver` against the latest stable release, takes the checksums from that release's `SHA256SUMS`, installs the new manifest on a Windows runner and commits it only if the install works. `test.yml` checks that autoupdate reproduces the committed manifest and installs and uninstalls it.
+Metrolist's release workflow calls `.github/workflows/update.yml` right after it publishes a stable release, and you can run it by hand to retry. It runs Scoop's `checkver` against the latest stable release, takes the checksums from that release's `SHA256SUMS`, installs the new manifest on a Windows runner and pushes it with a deploy key only if the install works. `test.yml` checks that autoupdate reproduces the committed manifest and installs and uninstalls it.
 
 Report problems with the app in the [Metrolist repository](https://github.com/MetrolistGroup/Metrolist/issues).
