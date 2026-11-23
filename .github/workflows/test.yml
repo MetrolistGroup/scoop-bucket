@@ -1,0 +1,44 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Scoop
+        run: |
+          Invoke-RestMethod -Uri https://get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdmin
+          Remove-Item install.ps1
+          "$env:USERPROFILE\scoop\shims" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Check that autoupdate reproduces the manifest
+        run: |
+          & "$env:USERPROFILE\scoop\apps\scoop\current\bin\checkver.ps1" -App metrolist -Dir bucket -Update -ForceUpdate
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git diff --exit-code -- bucket
+      - name: Install, launch check and uninstall
+        run: |
+          scoop install .\bucket\metrolist.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $prefix = scoop prefix metrolist
+          foreach ($file in "Metrolist.exe", "install-manifest.json") {
+            if (-not (Test-Path "$prefix\$file")) { throw "$file is missing" }
+          }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Scoop Apps\Metrolist.lnk")) { throw "Start Menu shortcut is missing" }
+          scoop uninstall metrolist
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
