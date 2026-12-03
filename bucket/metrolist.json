@@ -1,17 +1,17 @@
 {
-    "version": "14.0.1",
+    "version": "14.1.0",
     "description": "YouTube Music desktop client",
     "homepage": "https://github.com/MetrolistGroup/Metrolist",
     "license": "GPL-3.0-only",
     "notes": "Login needs the Microsoft Edge WebView2 Runtime. Update Metrolist with `scoop update metrolist`; the in-app updater only installs over the Windows installer.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.0.1/Metrolist-Desktop-windows.zip",
-            "hash": "535c7f5b11e34537cf30a9fd4c1b16195dab475c3d032ed103a5ca9cf4a9f795"
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/Metrolist-Desktop-windows.zip",
+            "hash": "836e9d11451da98c27f74394ac0cc3ee2dfed1640c73b39d483e2cd5e892ecc2"
         },
         "arm64": {
-            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.0.1/metrolist-desktop-windows-arm64-14.0.1.zip",
-            "hash": "775a5d97cf34ae557992be40a67f728f40f84097294d0b69391cf8467efc4909"
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/metrolist-desktop-windows-arm64-14.1.0.zip",
+            "hash": "fafdeacbf914f8422e3daf938b9df5986f6736220178de0e1cb834b19babbbd1"
         }
     },
     "bin": "Metrolist.exe",
